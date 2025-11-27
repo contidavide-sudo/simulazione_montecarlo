@@ -3,47 +3,48 @@
     internal class Program
     {
 
-        static double Simulazione_lancio(int A)
+        static double Simulazione_lancio(int lato1, int lato2)
         {
-            int lato = 0, x, y, nLanciQ1 = 0, nLanci = 1000000;
-            double areaF;
+            int x, y, nLanciQ1 = 0, nLanci = 1000000, A;
+            double areaF = 0;
 
-            while (lato * lato < A)
-            {
-                lato++;
-            }
+            A = lato1 * lato2;
 
             Random rnd = new Random();
 
             for (int i = 0; i < nLanci; i++)
             {
 
-                x = rnd.Next(0, lato);
-                y = rnd.Next(0, lato);
+                x = rnd.Next(0, lato1);
+                y = rnd.Next(0, lato2);
 
-                if (x < lato / 2)
+                if (x < lato1 / 5)
                 {
                     nLanciQ1 = nLanciQ1 + 1;
                 }
 
+                areaF = (double)nLanciQ1 / i * A;
+                if(areaF > (A/5 - 0.005) && areaF < (A/5 +0.005))
+                {
+                    Console.WriteLine(i);
+                    break;
+                }
+                //Console.WriteLine("L' area del rettangolo minore è: " + areaF);
             }
 
-            areaF = (double)nLanciQ1 / nLanci;
-
-            return areaF * A;
+            return areaF;
         }
         static void Main(string[] args)
         {
-            int Area;
+            int l1, l2;
 
-            Console.Write("Inserisci Area: ");
-            Area=Convert.ToInt32(Console.ReadLine());
-
-            Simulazione_lancio(Area);
+            Console.WriteLine("Inserisci base e altezza: ");
+            l1 = Convert.ToInt32(Console.ReadLine());
+            l2 = Convert.ToInt32(Console.ReadLine());
 
             Console.WriteLine();
 
-            Console.Write("Area calcolata tramite la simulazione: " + Simulazione_lancio(Area));
+            Console.Write("Area calcolata tramite la simulazione: " + Simulazione_lancio(l1, l2));
         }
     }
 }
